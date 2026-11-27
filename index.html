@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เกมวาดโปเกมอน</title>
+<style>
+:root{--bg:#050c20;--card:#0f2250;--tx:#eef4ff;--mu:#8fa8d8;--ac:#ff3b4e;--bd:#2f5bc0;--cy:#4fd1ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Thai",sans-serif;color:var(--tx);min-height:100vh;
+background:radial-gradient(1100px 520px at 50% -8%,#1d44a855,#0000),linear-gradient(#4fd1ff0d 1px,#0000 1px) 0 0/40px 40px,linear-gradient(90deg,#4fd1ff0d 1px,#0000 1px) 0 0/40px 40px,var(--bg);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.card{background:linear-gradient(160deg,#173577dd,#0a1a42f2);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 34px #0009,0 0 0 1px #000a,inset 0 1px 0 #ffffff26}
+h1{margin:0 0 6px;font-size:32px;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#fff,#9fe3ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1::before{content:"";width:34px;height:34px;flex:none;border-radius:50%;border:3px solid #0a0f1e;box-shadow:0 0 14px #ff3b4e99;background:radial-gradient(circle,#fff 0 20%,#0a0f1e 22% 34%,#0000 36%),linear-gradient(#ff3b4e 0 44%,#0a0f1e 44% 56%,#fff 56%)}
+h2{font-size:13px;margin:18px 0 8px;color:var(--cy);letter-spacing:1.5px;border-left:3px solid var(--ac);padding-left:9px}
+.mu{color:var(--mu);font-size:13px}
+button{font:inherit;color:#fff;cursor:pointer;border:1px solid #5b8cff;border-radius:10px;padding:8px 12px;background:linear-gradient(#2d5bc4,#173a85);box-shadow:inset 0 1px 0 #ffffff33,0 2px 6px #0006;transition:.15s}
+button:hover{filter:brightness(1.25);box-shadow:0 0 14px #4fd1ff88}
+button:active{transform:translateY(1px)}
+button.on{background:linear-gradient(#ff6677,#d11f33);border-color:#ffa3ad;box-shadow:0 0 14px #ff3b4e99,inset 0 1px 0 #ffffff55}
+button.big{background:linear-gradient(#ff6677,#cf1b30);border:2px solid #ffb3bb;border-radius:999px;font-size:18px;font-weight:800;letter-spacing:1px;padding:13px 38px;box-shadow:0 0 26px #ff3b4e88,inset 0 2px 0 #ffffff55}
+button.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;padding:0;box-shadow:0 0 6px #000a}
+input[type=number]{width:74px;font:inherit;padding:7px;border-radius:9px;border:1px solid var(--bd);background:#06102a;color:#fff;text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--cy);box-shadow:0 0 10px #4fd1ff88}
+input[type=range]{accent-color:#ff3b4e}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gen label{border:1px solid var(--bd);background:#0a1a42;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px;transition:.15s}
+.gen label:hover{border-color:var(--cy)}
+.gen label:has(input:checked){background:linear-gradient(#ff6677,#d11f33);border-color:#ffa3ad;box-shadow:0 0 14px #ff3b4e88}
+.gen input{display:none}.gen input:checked+span{font-weight:800;color:#fff}
+.hide{display:none!important}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#names .th{font-size:30px;font-weight:900;text-shadow:0 0 16px #4fd1ff88}#names .en{font-size:17px;color:var(--cy);letter-spacing:1px}
+#timer{display:inline-block;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;padding:0 18px;margin-bottom:6px;background:#06102a;border:1px solid var(--cy);border-radius:12px;text-shadow:0 0 14px #4fd1ff;box-shadow:0 0 16px #4fd1ff44,inset 0 0 14px #000}
+#timer.low{color:#ff6677;border-color:#ff3b4e;text-shadow:0 0 14px #ff3b4e;animation:pl .8s infinite alternate}
+@keyframes pl{to{box-shadow:0 0 26px #ff3b4eaa,inset 0 0 14px #000}}
+#stage{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+#tools{width:158px;display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #2f5bc088;border-radius:12px;background:#050c2080}
+#tools button{text-align:left}
+#cw{position:relative;flex:1;min-width:300px}
+canvas#c{width:100%;background:#fff;border:3px solid #5b8cff;border-radius:12px;touch-action:none;cursor:crosshair;display:block;box-shadow:0 0 28px #2f5bc099}
+#grid{position:absolute;inset:3px;pointer-events:none;border-radius:10px}
+#lock{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#1d44a8,#071430);border:3px solid var(--cy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+#lock img{max-height:78%;max-width:90%;filter:drop-shadow(0 0 20px #4fd1ffaa)}
+#wheel{border-radius:50%;cursor:crosshair;touch-action:none;border:3px solid #fff;box-shadow:0 0 16px #4fd1ff88;align-self:center}
+.pair{display:flex;gap:14px;flex-wrap:wrap}.pair>div{flex:1;min-width:260px;text-align:center}
+.pair img{width:100%;max-height:480px;object-fit:contain;background:#fff;border:3px solid #5b8cff;border-radius:12px;box-shadow:0 0 24px #2f5bc088}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sum img{width:48%;background:#fff;border:2px solid #5b8cff;border-radius:8px}
+a{color:var(--cy)}
+</style></head><body><div class="wrap">
+
+<section id="setup" class="card">
+<h1>เกมวาดโปเกมอน</h1><div class="mu">เลือกเจน ตั้งเวลา แล้ววาดให้เหมือนที่สุด (ต้องต่ออินเทอร์เน็ตเพื่อโหลดรูปและชื่อ)</div>
+<h2>เลือกเจน</h2><div class="row gen" id="gens"></div>
+<div class="row" style="margin-top:6px"><button id="all">เลือกทุกเจน</button><button id="none">ล้าง</button></div>
+<h2>ตั้งค่า</h2>
+<div class="row">จำนวนรูป <input type="number" id="n" value="5" min="1" max="100">
+&nbsp;เวลาวาดต่อรูป <input type="number" id="dm" value="2" min="0"> นาที <input type="number" id="ds" value="0" min="0" max="59"> วินาที</div>
+<div class="row" style="margin-top:8px">แสดงรูปให้ดูก่อน <input type="number" id="pv" value="5" min="0"> วินาที <span class="mu">(ใส่ 0 = ไม่แสดงรูป)</span></div>
+<div class="row" style="margin-top:8px"><label><input type="checkbox" id="pc" checked> เลือกจานสีให้ตรงกับโปเกมอนอัตโนมัติ</label></div>
+<div style="margin-top:16px"><button class="big" id="go">▶ เริ่มเกม</button></div>
+</section>
+
+<section id="game" class="hide">
+<div class="card" id="top">
+<div><div class="mu" id="prog"></div><div id="names"></div></div>
+<div style="text-align:right"><div id="timer">0:00</div><button id="done">✔ วาดเสร็จแล้ว</button></div>
+</div>
+<div class="card" id="stage">
+<div id="tools">
+<button data-t="pen" class="on">✏️ ดินสอ</button><button data-t="eraser">🧽 ยางลบ</button>
+<button data-t="fill">🪣 เทสี</button><button data-t="line">╱ เส้นตรง</button>
+<button data-t="rect">▭ สี่เหลี่ยม</button><button data-t="circle">◯ วงกลม/วงรี</button>
+<label class="mu">ขนาดพู่กัน <span id="bs">6</span><input type="range" id="size" min="1" max="60" value="6" style="width:100%"></label>
+<label class="mu">ความสว่างสี<input type="range" id="lt" min="10" max="90" value="50" style="width:100%"></label>
+<canvas id="wheel" width="130" height="130"></canvas>
+<div class="mu" id="pl">สีของตัวนี้</div><div class="row" id="pal"></div>
+<div class="mu">สีทั่วไป</div><div class="row" id="sws"></div>
+<button id="gd">▦ เส้นกริด: ปิด</button><button id="undo">↩ ย้อนกลับ</button><button id="clr">🗑 ล้างทั้งหมด</button>
+</div>
+<div id="cw"><canvas id="c" width="800" height="640"></canvas><div id="grid" class="hide"></div>
+<div id="lock" class="hide"></div></div>
+</div>
+</section>
+
+<section id="reveal" class="card hide">
+<h2 id="rt"></h2><div class="pair"><div><b>ภาพของคุณ</b><br><img id="mine"></div><div><b>ภาพจริง</b><br><img id="real"></div></div>
+<div class="row" style="margin-top:12px"><button class="big" id="next">ตัวต่อไป ▶</button><button id="end">จบเกม</button></div>
+</section>
+
+<section id="final" class="card hide"><h2>🏆 สรุปผลงาน</h2><div class="sum" id="sum"></div>
+<div style="margin-top:12px"><button class="big" id="again">เล่นอีกครั้ง</button></div></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=[[1,151],[152,251],[252,386],[387,493],[494,649],[650,721],[722,809],[810,905],[906,1025]];
+const show=id=>["setup","game","reveal","final"].forEach(x=>$("#"+x).classList.toggle("hide",x!=id));
+$("#gens").innerHTML=G.map((g,i)=>`<label><input type="checkbox" value="${i}" ${i<1?"checked":""}><span>เจน ${i+1}</span></label>`).join("");
+$("#all").onclick=()=>$$("#gens input").forEach(x=>x.checked=1);
+$("#none").onclick=()=>$$("#gens input").forEach(x=>x.checked=0);
+
+// ---------- data ----------
+const TH=["ฟุชิกิดาเนะ", "ฟุชิกิโซ", "ฟุชิกิบานะ", "ฮิโตคาเงะ", "ลิซาร์โดะ", "ลิซาร์ดอน", "เซนิกาเมะ", "คาเมล", "คาเม็กซ์", "คาเตอร์ปี", "ทรานเซล", "บัตเตอร์ฟรี", "บีเดิล", "โคคูน", "สเปียร์", "ป็อปโปะ", "พีเจียน", "พีเจียต", "โครัตตา", "รัตตา", "โอนิสึซึเมะ", "โอนิดริล", "อาร์โบ", "อาร์บ็อก", "พิคาชู", "ไรชู", "แซนด์", "แซนด์แพน", "นิโดรัน♀", "นิโดรินา", "นิโดควีน", "นิโดรัน♂", "นิโดริโน", "นิโดคิง", "ปิปปี", "ปิคซี", "โรคอน", "คิวคอน", "พูริน", "พูคูริน", "ซูแบท", "โกลแบท", "นาโซโนะคุสะ", "คุไซฮานะ", "รัฟเฟรเซีย", "พารัส", "พาราเซ็คท์", "คองปัง", "มอร์ฟอน", "ดิกดา", "ดักทริโอ", "เนียส", "เปอร์เซียน", "โคดัก", "โกลดัก", "แมนคี", "โอโคริซารุ", "การ์ดี", "วินดี", "เนียวโรโมะ", "เนียวโรโซ", "เนียวโรบอน", "เคซี", "ยุนเกเรอร์", "ฟูดิน", "วันริกี", "โกริกี", "ไคริกี", "มาดาซึโบมิ", "อุซึดง", "อุซึบ็อท", "เมโนคุราเกะ", "โดคุคุราเกะ", "อิชิซึบูเตะ", "โกโลน", "โกโลเนีย", "โพนีตะ", "แกลล็อป", "ยาดง", "ยาโดรัน", "คอยล์", "แรคอยล์", "คาโมเนกิ", "โดโด", "โดโดริโอ", "เพาเวา", "จูกอน", "เบโตเบตา", "เบโตเบตัน", "เชลเดอร์", "พาร์เชน", "โกส", "โกสท์", "เก็งกา", "อิวาร์ค", "สลีป", "สลีปเปอร์", "แครบ", "คิงเกลอร์", "บิริริดามา", "มารุมายน์", "ทามะทามะ", "นัชชี", "คาระคาระ", "การะการะ", "ซาวามูลาร์", "เอบิวาลาร์", "เบโรรินกา", "โดกาซ", "มาตาโดกัซ", "ไซฮอร์น", "ไซดอน", "ลัคกี", "มอนจารา", "การูรา", "ทัททู", "ซีดรา", "โทซาคินโตะ", "อซึมาโอ", "ฮิโตเดมัน", "สตาร์มี", "บาร์เรียด", "สไตรค์", "รูจูลา", "เอเลบู", "บูเบอร์", "ไคลอส", "เคนเทารอส", "คอยคิง", "เกียราดอส", "ลาพลาซ", "เมตามอน", "อีวุย", "ชาวเวอร์ส", "ธันเดอร์ส", "บูสเตอร์", "โพรีกอน", "ออมไนต์", "ออมสตาร์", "คาบูโตะ", "คาบูท็อปส์", "พเทอรา", "คาบิกอน", "ฟรีเซอร์", "ธันเดอร์", "ไฟเยอร์", "มินิริว", "ฮาคุริว", "ไคริว", "มิวทู", "มิว", "จิโคริตา", "เบย์ลีฟ", "เมกาเนียม", "ฮิโนอาราชิ", "แม็กมาราชิ", "บาคุฟูน", "วานิโนโกะ", "อัลลิเกต", "ออไดล์", "โอทาจิ", "โอโอทาจิ", "โฮโฮ", "โยรุโนะซึคุ", "เรดิบา", "เรเดียน", "อิโตมารุ", "อาริอาโดส", "โครแบท", "ชอนชี", "แลนเทอร์น", "พิชู", "ปี", "พูพูริน", "โทเกปี", "โทเกชิก", "เนที", "เนทิโอ", "เมรีป", "โมโคโค", "เด็นริว", "คิเรอิฮานะ", "มาริล", "มาริลลิ", "อุซกกี", "เนียวโรโทโนะ", "ฮาเน็กโกะ", "โพพ็อกโกะ", "วาทักโกะ", "เอย์แพม", "ฮิมานัทส์", "คิวามาริ", "ยันมา", "อูปา", "นูโอ", "เอฟี", "แบล็คกี", "ยามิคาราซึ", "ยาโดคิง", "มูมา", "อันโนน", "โซนานส์", "คิรินริกิ", "คุนุกิดามะ", "ฟอเรทอส", "โนก็อจจิ", "ไกลกา", "ฮากาเนล", "บูล", "แกรนบูล", "ฮารีเซน", "ฮัซซัม", "สึโบสึโบะ", "เฮราครอส", "นิวลา", "ฮิเมกุมะ", "ริงกุมะ", "มักแม็ก", "มักคาร์โก", "อุริมู", "อิโนมู", "ซันนีโก", "เทปโปโอ", "ออคตัน", "เดลิเบิร์ด", "แมนไทน์", "แอร์มุโด", "เดลวิล", "เฮลการ์", "คิงดรา", "โกมาโซ", "ดอนแฟน", "โพรีกอน2", "โอโดชิชิ", "โดเบิล", "บัลกี", "คาโพเอลาร์", "มุจูล", "เอเลคิด", "บูบี", "มิลแทงค์", "แฮปปีนาส", "ไรโค", "เอ็นเต", "ซุยคูน", "โยกิรัส", "ซานากิรัส", "บันกิรัส", "ลูเกีย", "โฮโอ", "เซเลบี", "คิโมริ", "จุปไทล์", "จูไคน์", "อาชาโม", "วาคาชาโม", "บาชาโม", "มิซึโกโร่", "นูมาโคร", "ลากลาจ", "โปชิเอนา", "กราเอนา", "จิกุซากุมะ", "มัสสึกุมะ", "เคมุตโสะ", "คาราซาลิส", "อาเกฮันท์", "มายูลด์", "โดคุเคล", "ฮาซึโบ", "ฮาซึเบรโร", "รุนปัปปา", "ทาเนโบ", "โคโนฮานะ", "ดาเทนกุ", "สึบาเมะ", "โอโอสึบาเมะ", "คาโมเมะ", "เพลิปเปอร์", "ราลทซ์", "เคอเรีย", "เซอไนท์", "อาเมทามะ", "อาเมมอธ", "คิโนโคโค", "คิโนกัซซา", "นามาเคโร", "ยารุคิโมโนะ", "เค็คคิง", "สึจินิน", "เท็คคานิน", "นูเคนิน", "โกเนียวเนียว", "โดกอม", "บาคุองก์", "มาคุโนชิตะ", "ฮาริเทยามะ", "รูริริ", "โนซพาส", "เอเนโค", "เอเนโคโรโระ", "ยามิรามิ", "คูชีท", "โคโคโดรา", "โคโดรา", "บอสโกโดรา", "อาซานัน", "ชาเรม", "ราคุไร", "ไลโวลต์", "พราเซิล", "ไมนัน", "บารูบีท", "อิลูมิเซะ", "โรเซเลีย", "โกคูลิน", "มารุโนม", "คิบาเนีย", "ซาเมฮาเดอร์", "เวลโกะ", "เวลโอ", "ดอนเมล", "บาคูดา", "โคทอยซ์", "บาเนบู", "บูพิก", "พัทชีล", "นัคครา", "วิบราวา", "ฟลายกอน", "ซาโบเนีย", "น็อคทัส", "ทิลท์โท", "ทิลทาลิส", "แซงค์กูส", "ฮาบูเนค", "ลูนาโทน", "โซลร็อก", "โดโจทช์", "นามาซูน", "เฮกานิ", "ชิซาริเกอร์", "ยาจิลอน", "เนนดอลล์", "ลิลีลา", "ยูเรเดิล", "อน็อปธ์", "อามัลโด", "ฮินบาส", "มิโลคารอส", "โปวาลุน", "คาคุเลียน", "คาเงะโบสึ", "จุปเป็ตตะ", "โยมาวารุ", "ซามาโยรุ", "โทรพิอุส", "ชิรีน", "แอบโซล", "โซนาโนะ", "ยูกิวาราชิ", "โอนิโกริ", "ทามาซาราชิ", "โทดอกเกลอร์", "โทโดเซรุกา", "ปาลูลุ", "ฮันเทล", "ซากุราบิส", "จีแลนซ์", "เลิฟคัส", "ทัทซึเบ", "โคโมรู", "โบมันเดอร์", "ดันบัล", "เมแทงก์", "เมทากรอส", "เรจิร็อก", "เรจิไอซ์", "เรจิสตีล", "ลาทิอาส", "ลาทิโอส", "ไคออกา", "กราดอน", "เร็คควอซา", "จิราชิ", "ดีอ็อกซิส", "นาเอเทิล", "ฮายาชิกาเมะ", "โดไดโทส", "ฮิโกซารุ", "โมคาซารุ", "โกคาซารุ", "พจจามะ", "โพจไทชิ", "เอ็มเพลท์", "มุคคูรุ", "มุคูเบิร์ด", "มุคูฮอว์ก", "บิปปา", "บีดารุ", "โคโรโบชิ", "โคโรท็อก", "โคลิงก์", "ลุคซิโอ", "เร็นโทรา", "ซึโบมี", "โรสเรด", "ซึไกโดส", "แรมพาร์ด", "ทาเทท็อปส์", "โทริเด็ปส์", "มิโนมุจจิ", "มิโนมาดาม", "กาเมล", "มิทซึฮันนี", "บีควิน", "พาจิริซึ", "บุยเซล", "โฟลเซล", "เชอรินโบ", "เชอริม", "คารานะคูชิ", "ไทรโทดอน", "เอเทโบธ", "ฟูวันเต", "ฟูวาไรด์", "มิมิโรล", "มิมิล็อป", "มูมาจิ", "ดอนคาราซึ", "เนียรุมา", "บูเนียตโตะ", "ลีชาน", "สกังพู", "สกาแทงค์", "โดมิเรอร์", "โดทาคุน", "อุโซฮาจิ", "มาเนเน", "พินพูคุ", "เพแรป", "มิคารูเกะ", "ฟุคามารุ", "กาไบต์", "กาเบรียส", "กอนเบะ", "ริโอลุ", "ลูคาริโอ", "ฮิปโปโปตัส", "คาบัลดอน", "สกอร์ปี", "โดราเปียน", "กูเรกกรู", "โดคูร็อก", "มัสคิปปา", "เคโคโอ", "เนโอแลนท์", "ทาแมนทา", "ยูกิคาบูริ", "ยูกิโนะโอ", "มานิวลา", "จิบะคอยล์", "เบโรเบลท์", "โดไซดอน", "โมจัมโบ", "เอเลคิเบิล", "บูเบิร์น", "โทเกคิส", "เมกะยันมา", "ลีเฟีย", "กราเซีย", "ไกลออน", "แมมมู", "โพรีกอน แซด", "เอรูเรโด", "ไดโนซ", "โยนัวร์", "ยูกิเมโนโกะ", "โรตอม", "ยุคซี", "เอ็มริต", "อักนอม", "ดีอัลกา", "พัลเกีย", "ฮีดราน", "เรจิกิกัส", "กิราตินา", "เครเซเลีย", "ฟีโอเน", "มานาฟี", "ดาร์กไร", "เชมิน", "อาร์เซอุส", "วิคทินี", "สึทาจะ", "จาโนวี", "จาโลดา", "โพคาบู", "จาโอบู", "เอ็นบูโอ", "มิจูมารุ", "ฟุตาจิมารุ", "ไดเคนคิ", "มิเนซูมิ", "มิรูฮอก", "โยเทอรี", "เฮอเดอเรีย", "มูแลนด์", "โจโรเนโกะ", "เลพัลดัส", "ยานัปปุ", "ยานักกี", "บาอปปุ", "บาอกกี", "ฮิยัปปุ", "ฮิยักกี", "มุนนะ", "มุชานา", "มาเมพาโตะ", "ฮาโทโบ", "เคนโฮโล", "ชิมามา", "ซีบรายกา", "ดันโกโร", "กันเทิล", "กิไกอาซ", "โคโรโมริ", "โคโคโรโมริ", "โมกุริว", "โดริวซึ", "ทาบุนเนะ", "ด็อคโคเรอร์", "โดเท็คคทซึ", "โรบูชิน", "โอทามาโร", "กามาการุ", "กามาเกโรเกะ", "นาเกคิ", "ดาเกคิ", "คูรูมีรุ", "คูรูมายุ", "ฮาฮาโคโมริ", "ฟูชิเดะ", "วีกา", "เพนโดรา", "โมนเมน", "เอลฟูน", "จูริเน", "เดรเดีย", "บาสราโอ", "เมะกุโรโกะ", "วารุวิล", "วารุเวียล", "ดารุมักกะ", "ฮิฮิดารุมะ", "มาราคัจจิ", "อิชิซึไม", "อิวาพาเลซ", "ซึรุกกุ", "ซึรุซึคิน", "ซิมโบลา", "เดธมาส", "เดธคาน", "โปรโตกา", "อบาโกรา", "อาเคน", "อาเคโอส", "ยาบุคุรอน", "ดัสต์ดาส", "โซรัว", "โซโรอาร์ค", "จิลามี", "จิลาจีโน", "โกธิมู", "โกธิมิรุ", "โกธิรูเซล", "ยูนิรัน", "ดาบูลัน", "แลนคูลัส", "โคอารูฮี", "สวอนนา", "วานิเพ็ตติ", "วานิริช", "ไบวานิลลา", "ชิคิจิกะ", "เมบูคิจิกะ", "เอมอนกา", "คาบูรูโมะ", "ชูวัลโก", "ทามาเกะทาเคะ", "โมโรบาเรรุ", "พูรูริล", "บูรุนเจล", "มามันโบ", "บาชูรุ", "เดนทูลา", "เทสซีด", "นัทเทรย์", "เกียร์", "กิเกียร์", "กิกิเกียร์", "ชิบิชิราซึ", "ชิบิบีล", "ชิบิรูดอน", "ลีเกรย์", "โอเบ็ม", "ฮิโตโมชิ", "แลมพูลา", "แชนเดลา", "คิบาโกะ", "โอโนนโดะ", "โอโนโนคุส", "คูมะชุน", "ทันแบร์", "ฟรีจิโอ", "โชโบมากิ", "อกิลดา", "มักเกียว", "โคโจฟู", "โคโจนโดะ", "คริมแกน", "โกบิท", "โกลูก", "โคมาทานา", "คิริคิซัน", "บัฟฟรอน", "วาชิบอน", "วอร์เกิล", "วัลไจ", "วัลจีนา", "คุยทาแรน", "ไอแอนท์", "โมโนซึ", "จิเฮด", "ซาซันดรา", "เมลาร์วา", "อุลกามอธ", "โคบัลออน", "เทราคิออน", "วิริซิออน", "ทอร์เนลอส", "โวลโทลอส", "เรชิรัม", "เซครอม", "แลนโดลอส", "คิวเรม", "เคลดิโอ", "เมโลเอตตา", "เกโนเซ็กท์", "ฮาริมารอน", "ฮาริบอร์ก", "บริการอน", "ฟ็อกโกะ", "เทลนาร์", "มาฟ็อกซี", "เคโรมัตซึ", "เกโคกาชิระ", "เก็คโคกะ", "โฮรุบี", "โฮรูโด", "ยายาโคมะ", "ฮิโนยาโคมะ", "ไฟร์แอโรว์", "โคฟูคิมูชิ", "โคฟูไร", "วิวิญอง", "ชิชิโกะ", "คาเอ็นจิชิ", "ฟลาเบเบ", "ฟลาเอตเต", "ฟลาเจส", "เมเคิล", "โกโกท", "ยันชัม", "โกรอนดะ", "ทริมเมียน", "เนียสเปอร์", "เนียโอนิกซ์", "ฮิโตทซึกิ", "นิดังกิล", "กิลการ์ด", "ชูชูป", "เฟรฟุวัน", "เพร็อพพัฟ", "เพโรรีม", "มาอีกะ", "คาลามาเนโร", "คาเมเทเทะ", "กาเมโนเดส", "คูซูโม", "ดรามิโดโร", "อุเด็ปโป", "บลอสเตอร์", "เอลิคิเทล", "เอเลซาร์ด", "จิโกรัส", "กาจิโกรัส", "อมารุส", "อมารูรูกา", "นิมเฟีย", "ลูจาบูล", "เดเด็นเนะ", "เมเลซี", "นูเมรา", "นูเมล", "นูเมลกอน", "เคลฟฟี", "โบคุเร", "โอร็อต", "บาเค็จจะ", "พัมพ์จิน", "คาจิคอล", "เครเบส", "ออนแบท", "ออนเวิร์น", "เซอเนียส", "อีเวลทอล", "ซีการ์ด", "ดีแอนซี", "ฮูปา", "โวลเคเนียน", "โมคุโร", "ฟุคุซึโร", "จูไนเปอร์", "เนียบี", "เนียฮีท", "กาโอกาเอ็น", "อชิมาริ", "โอชามาริ", "อชิเรน", "สึสึเคระ", "เครารัปปา", "โดเดคาบาชิ", "ยังกูส", "เดคากูส", "อโกจิมูชิ", "เด็นจิมูชิ", "คุวากานอน", "มาเค็นคานิ", "เคเค็นคานิ", "โอโดริโดริ", "อบูรี", "อบูริบง", "อิวังโค", "ลูกาลูกัน", "โยวาชิ", "ฮิโดอิเดะ", "โดฮิโดอิเดะ", "โดโรบังโค", "บัมบะโดโร", "ชิซึคุโม", "โอนิชิซึคุโม", "คาริคิริ", "รารันเทส", "เนมาชู", "มาเชโดะ", "ยาโทโมริ", "เอ็นนิวท์", "นุยโคกุมะ", "คิเทรุกุมะ", "อมาคาจิ", "อมามาอิโกะ", "อมาโจ", "คิววะวา", "ยาเรยูตัน", "นาเกสึเคซารุ", "โคโซคูมูชิ", "กูโซคูมูฉะ", "ซึนาบา", "ชิโรเดซึนะ", "นามาโคบูชิ", "ไทป์: นัล", "ซิลวาดี", "เมเทโน", "เน็คโคอาลา", "บาคุกาเมส", "โทเกะเดมารุ", "มิมิคคิว", "ฮากิกิชิริ", "จิจีลอน", "ดาดาริน", "จาราโค", "จารังโก", "จารารังกา", "คาปู โคเคโค", "คาปู เทเทฟู", "คาปู บูลูลู", "คาปู... เรฮิเร", "คอสม็อก", "คอสโมม", "โซลกาเลโอ", "ลูนาอาลา", "อุทซึรอยด์", "มัสชิบูน", "เฟโรเช", "เด็นจูโมคุ", "เท็คคากูยะ", "คามิทซึรูกิ", "อคูจิคิง", "เนครอสมา", "มาเกียนา", "มาร์ชาโดว์", "เบเวนอม", "อาโกโยง", "สึนเดะสึนเดะ", "ซุกะโด้ง", "เซราโอรา", "เมลตัน", "เมลเมทัล", "ซารุโนริ", "บาจินคิ", "กอริลลันดา", "ฮิบานี", "แรบบิฟุต", "เอสเบิร์น", "เมซซอน", "จิเมเลียน", "อินเทเลียน", "โฮชิกะริสึ", "โยคุบะริสึ", "โคโคการะ", "อาโอการาสึ", "อาร์เมอร์การ์", "ซัจจิมุชิ", "เรโดมุชิ", "อิออร์บ", "คุสุเนะ", "ฟ็อกสไล", "ฮิเมงกะ", "วาตะชิรากะ", "วูลู", "ไบวูลู", "คามุคาเมะ", "คาจิริกาเมะ", "วันปาจิ", "พัลส์วัน", "ทันด้ง", "โทร็อกกอน", "เซคิทันซัง", "คาจิชชู", "แอปปริว", "ทารุปเปิล", "ซึนะเฮบิ", "ซาไดจา", "อุ๊อุ", "ซาชิคามาสึ", "คามาสึโจ", "เอเลซัน", "สตรินเดอร์", "ยาคุเดะ", "มารุยาคุเดะ", "ทาทักโกะ", "โอโทสพัส", "ยาบาฉะ", "พอตเดธ", "มิบริม", "เทบริม", "บริมออน", "เบโรบา", "กิโม", "โอลองเกะ", "ทาจิฟุซากุมะ", "เนียคิง", "ซานิกอน", "เนกิกะไนท์", "บาริโคโอรุ", "เดธบาน", "มาโฮมิล", "มาวิป", "ไทเรสึ", "บาจินอุนิ", "ยูกิฮามิ", "มอสโนว์", "อิชิเฮนจิน", "โคโอริปโปะ", "อิเอซซัน", "โมรุเปโกะ", "โซโด", "ไดโอโด", "พัจจิรากอน", "พัจจิรุดอน", "อุโอโนรากอน", "อุโอจิรุดอน", "ดิวรัลดอน", "โดราเมชิยะ", "โดรอนจิ", "โดราพัลท์", "ซาเชียน", "ซามาเซนตา", "มุเก็นไดนา", "ดาคุมะ", "วูลาออส", "ซารู้ด", "เรจิเอเลคิ", "เรจิดราโก", "บลิซซาพอส", "เรสพอส", "บัดเดร็กซ์", "อายาชิชิ", "บาซากิริ", "กาจิกุมะ", "อิไดโต", "โอนิวลา", "ฮารีมัน", "เลิฟโทลอส", "เนียวฮะ", "เนียโรเต", "มาสเคอเนีย", "โฮเกเตอร์", "อาจิเกเตอร์", "ลาวด์โบน", "แคว็กซ์", "เวลคาโมะ", "เวนิวัล", "กูร์ตง", "เพอร์ฟูตง", "ทามันทูล่า", "วาไนเดอร์", "มาเมะบัตตะ", "เอ็กซ์เลก", "พาโม", "พาม็อต", "เพอร์ม็อต", "วักคาเนซูมิ", "อิกคาเนซูมิ", "พาปิม็อตจิ", "บัลซ์เซล", "มินีฟ", "โอลีเนียว", "โอลีวา", "อิคิริงโกะ", "โคจีโอ", "จีโอซึมู", "เคียวจีโอน", "คาร์โบ", "กุเร็นอาร์มา", "โซเบลดส์", "ซุพีคา", "ฮาราบารี", "ไคเด็น", "ไทไคเด็น", "โอราทิฟ", "มาฟีทิฟ", "ชิรุชูลู", "ทากิงกูลู", "อาโนะคุสะ", "อาโนะโฮรากุสะ", "โนโนะคุราเกะ", "ริคุคุราเกะ", "กาเคกานิ", "แคปไซจิ", "สโกวิลเลิน", "ชิกาโรโค", "เบราคาสุ", "ฮิราฮินะ", "เควสพัตรา", "คานุจัง", "นาคานุจัง", "เดคานุจัง", "อุมิดิกดา", "อุมิทริโอ", "โอโตชิโดริ", "นามิอิรุกะ", "อิรุกะแมน", "โบรรอน", "โบรโรโรม", "โมโตโทคาเงะ", "มิมิซึซึ", "คิราเมะ", "คิราฟลอร์", "โบจิ", "ฮากาด็อก", "คลามิงโก้", "อารุคุจิระ", "ฮัลค์จิระ", "มิกาลูซา", "เฮย์รัชเชอร์", "ชาริทัตสึ", "โคโนะโยซารุ", "โดะโอ", "ริกิคิริน", "โนโกก็อจจิ", "โดโดเกซัน", "งายักษ์", "หางตะเบ็ง", "เห็ดคลุ้มคลั่ง", "เกศากระพือ", "ปีกไล้พสุธา", "ขนทราย", "รอยล้อเหล็ก", "ถุงเหล็ก", "มือเหล็ก", "คอเหล็ก", "แมลงมอธเหล็ก", "หนามเหล็ก", "เซบิเอะ", "เซโกล", "เซเกลฟ", "คอลเลคเรย์", "ซาร์ฟโก", "ฉงเจี่ยน", "เป้าเจี้ยน", "ติ่งลู่", "อวี้อวี๋", "จันทร์คำรน", "นักรบเหล็ก", "โคไรดอน", "มิไรดอน", "คลื่นน้ำกระเผื่อม", "ใบด่างเหล็ก", "คามิชชู", "ฉะเดธ", "ยาบะโซฉะ", "อีเนะอินุ", "มาชิมาชิระ", "คิจิคิกิซุ", "โอกาปอง", "บริดูรัส", "คามิสึโอโรจิ", "เพลิงทะลวง", "ฟ้าคะนองคลั่ง", "ศิลาเหล็ก", "หัวเหล็ก", "เทราปากอส", "โมโมวาโร่"];
+const cache={};
+const img=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+async function thai(en){
+ try{const u=`https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=langlinks&lllang=th&format=json&origin=*&titles=${encodeURIComponent(en+" (Pokémon)|"+en)}`;
+  const j=await (await fetch(u)).json();
+  for(const p of Object.values(j.query.pages)) if(p.langlinks) return p.langlinks[0]["*"].replace(/\s*\(.*\)/,"");
+ }catch(e){} return "";
+}
+async function info(id){
+ if(cache[id])return cache[id];
+ let en="#"+id,ja="";
+ try{const j=await (await fetch("https://pokeapi.co/api/v2/pokemon-species/"+id)).json();
+  en=j.names.find(n=>n.language.name=="en").name;ja=(j.names.find(n=>n.language.name=="ja")||{}).name||"";}catch(e){}
+ const th=TH[id-1]||await thai(en);
+ return cache[id]={id,en,ja,th:th||ja||"(ไม่พบชื่อไทย)"};
+}
+const IM={};
+const preload=id=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=i.onerror=r;IM[id]=i;i.src=img(id)});
+function setPalette(id){
+ const box=$("#pal");box.innerHTML="";
+ if(!$("#pc").checked||!IM[id]||!IM[id].naturalWidth)return;
+ try{const t=document.createElement("canvas");t.width=t.height=80;const q=t.getContext("2d");q.drawImage(IM[id],0,0,80,80);
+ const d=q.getImageData(0,0,80,80).data,m={};
+ for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|d[i+2]>>4;const o=m[k]||(m[k]=[0,0,0,0]);o[0]+=d[i];o[1]+=d[i+1];o[2]+=d[i+2];o[3]++}
+ const L=Object.values(m).sort((a,b)=>b[3]-a[3]).map(o=>[o[0]/o[3]|0,o[1]/o[3]|0,o[2]/o[3]|0]);
+ const P=[];for(const c of L){if(P.every(p=>Math.hypot(c[0]-p[0],c[1]-p[1],c[2]-p[2])>55))P.push(c);if(P.length>=8)break}
+ P.forEach(c=>{const hx=hex(...c),b=document.createElement("button");b.className="sw";b.style.background=hx;b.title=hx;
+  b.onclick=()=>{color=hx;if(tool=="eraser")$("[data-t=pen]").click()};box.appendChild(b)});
+ if(P[0]){color=hex(...P[0])}
+ }catch(e){}
+}
+
+// ---------- timer ----------
+let tm=null;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function countdown(sec,done){
+ clearInterval(tm);const end=Date.now()+sec*1000;
+ const tick=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));
+  $("#timer").textContent=fmt(l);$("#timer").classList.toggle("low",l<=10);
+  if(l<=0){clearInterval(tm);done()}};
+ tick();tm=setInterval(tick,200);
+}
+
+// ---------- game flow ----------
+let Q=[],idx=0,R=[],cfg={},locked=true;
+$("#go").onclick=async()=>{
+ const gs=$$("#gens input:checked").map(x=>+x.value);
+ if(!gs.length)return alert("เลือกอย่างน้อย 1 เจน");
+ let ids=[];gs.forEach(i=>{for(let k=G[i][0];k<=G[i][1];k++)ids.push(k)});
+ ids.sort(()=>Math.random()-.5);
+ cfg={n:Math.max(1,+$("#n").value||1),t:(+$("#dm").value||0)*60+(+$("#ds").value||0),pv:+$("#pv").value||0};
+ if(cfg.t<5)cfg.t=5;
+ Q=ids.slice(0,cfg.n);idx=0;R=[];round();
+};
+async function round(){
+ show("game");clearCanvas();undoS=[];locked=true;clearInterval(tm);
+ $("#prog").textContent=`รูปที่ ${idx+1} / ${Q.length}`;$("#timer").textContent="…";
+ $("#names").innerHTML='<div class="th">กำลังโหลด…</div>';$("#done").classList.add("hide");
+ const id=Q[idx];const [p]=await Promise.all([info(id),preload(id)]);
+ $("#names").innerHTML=`<div class="th">${p.th}</div><div class="en">${p.en}</div>`;
+ setPalette(id);
+ if(cfg.pv>0){
+  const L=$("#lock");L.classList.remove("hide");
+  L.innerHTML=`<div class="mu">จำรูปนี้ไว้ แล้วเตรียมวาด!</div><img src="${img(id)}">`;
+  countdown(cfg.pv,startDraw);
+ }else startDraw();
+}
+function startDraw(){
+ $("#lock").classList.add("hide");locked=false;$("#done").classList.remove("hide");
+ countdown(cfg.t,finish);
+}
+$("#done").onclick=()=>{clearInterval(tm);finish()};
+function finish(){
+ locked=true;const p=cache[Q[idx]],d=$("#c").toDataURL("image/png");
+ R.push({p,d});show("reveal");
+ $("#rt").innerHTML=`${p.th} <span class="mu">/ ${p.en} (#${p.id})</span>`;
+ $("#mine").src=d;$("#real").src=img(p.id);
+ $("#next").classList.toggle("hide",idx>=Q.length-1);
+}
+$("#next").onclick=()=>{idx++;round()};
+$("#end").onclick=summary;$("#again").onclick=()=>show("setup");
+$("#next").addEventListener("click",()=>{});
+function summary(){
+ show("final");
+ $("#sum").innerHTML=R.map(r=>`<div class="card" style="margin:0;padding:8px;text-align:center"><b>${r.p.th}</b><div class="mu">${r.p.en}</div>
+ <img src="${r.d}"><img src="${img(r.p.id)}"><br><a download="${r.p.en}.png" href="${r.d}">⬇ บันทึกภาพ</a></div>`).join("");
+}
+// auto-summary after last reveal
+const _n=$("#next");const obs=new MutationObserver(()=>{});
+
+// ---------- drawing ----------
+const c=$("#c"),x=c.getContext("2d",{willReadFrequently:true});
+let tool="pen",color="#000000",undoS=[];
+function clearCanvas(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}
+clearCanvas();
+const push=()=>{undoS.push(x.getImageData(0,0,c.width,c.height));if(undoS.length>30)undoS.shift()};
+$("#undo").onclick=()=>{if(locked)return;const s=undoS.pop();if(s)x.putImageData(s,0,0)};
+$("#clr").onclick=()=>{if(locked)return;push();clearCanvas()};
+$$("#tools [data-t]").forEach(b=>b.onclick=()=>{tool=b.dataset.t;$$("#tools [data-t]").forEach(k=>k.classList.toggle("on",k==b))});
+$("#size").oninput=e=>$("#bs").textContent=e.target.value;
+$("#gd").onclick=()=>{const g=$("#grid"),h=g.classList.toggle("hide");$("#gd").textContent="▦ เส้นกริด: "+(h?"ปิด":"เปิด")};
+$("#grid").style.background="linear-gradient(#0000 49.6%,#e8453c88 49.6% 50.4%,#0000 50.4%),linear-gradient(90deg,#0000 49.6%,#e8453c88 49.6% 50.4%,#0000 50.4%),linear-gradient(#8884 1px,#0000 1px) 0 0/12.5% 12.5%,linear-gradient(90deg,#8884 1px,#0000 1px) 0 0/12.5% 12.5%";
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+let st=null,base=null;
+function hex(r,g,b){return"#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function flood(sx,sy){
+ sx|=0;sy|=0;const W=c.width,H=c.height,im=x.getImageData(0,0,W,H),d=im.data,i0=(sy*W+sx)*4;
+ const t=[d[i0],d[i0+1],d[i0+2]],f=parseInt(color.slice(1),16),fr=[f>>16&255,f>>8&255,f&255];
+ if(t.every((v,i)=>v==fr[i]))return;
+ const ok=i=>Math.abs(d[i]-t[0])+Math.abs(d[i+1]-t[1])+Math.abs(d[i+2]-t[2])<60;
+ const s=[[sx,sy]];
+ while(s.length){const[a,b]=s.pop();if(a<0||b<0||a>=W||b>=H)continue;const i=(b*W+a)*4;
+  if(!ok(i))continue;d[i]=fr[0];d[i+1]=fr[1];d[i+2]=fr[2];d[i+3]=255;s.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}
+ x.putImageData(im,0,0);
+}
+c.addEventListener("pointerdown",e=>{
+ if(locked)return;c.setPointerCapture(e.pointerId);push();const p=pos(e);
+ x.lineCap=x.lineJoin="round";x.lineWidth=+$("#size").value;x.strokeStyle=x.fillStyle=tool=="eraser"?"#fff":color;
+ if(tool=="fill"){flood(...p);return}
+ st=p;base=x.getImageData(0,0,c.width,c.height);
+ if(tool=="pen"||tool=="eraser"){x.beginPath();x.arc(p[0],p[1],x.lineWidth/2,0,7);x.fill();x.beginPath();x.moveTo(...p)}
+});
+c.addEventListener("pointermove",e=>{
+ if(!st||locked)return;const p=pos(e);
+ if(tool=="pen"||tool=="eraser"){x.lineTo(...p);x.stroke();x.beginPath();x.moveTo(...p);return}
+ x.putImageData(base,0,0);x.beginPath();
+ if(tool=="line"){x.moveTo(...st);x.lineTo(...p)}
+ else if(tool=="rect")x.rect(st[0],st[1],p[0]-st[0],p[1]-st[1]);
+ else x.ellipse((st[0]+p[0])/2,(st[1]+p[1])/2,Math.abs(p[0]-st[0])/2,Math.abs(p[1]-st[1])/2,0,0,7);
+ x.stroke();
+});
+["pointerup","pointercancel"].forEach(v=>c.addEventListener(v,()=>{st=null}));
+
+// ---------- color wheel ----------
+const w=$("#wheel"),wx=w.getContext("2d"),R0=65;
+function hsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return[f(0),f(8),f(4)]}
+function drawWheel(){
+ const im=wx.createImageData(130,130),L=+$("#lt").value;
+ for(let j=0;j<130;j++)for(let i=0;i<130;i++){
+  const dx=i-R0,dy=j-R0,r=Math.hypot(dx,dy);if(r>R0)continue;
+  const h=(Math.atan2(dy,dx)*180/Math.PI+360)%360,[a,b,cc]=hsl(h,r/R0*100,L),k=(j*130+i)*4;
+  im.data[k]=a;im.data[k+1]=b;im.data[k+2]=cc;im.data[k+3]=255;}
+ wx.putImageData(im,0,0);
+}
+const pick=e=>{const r=w.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)*130/r.width),j=Math.floor((e.clientY-r.top)*130/r.height);
+ const d=wx.getImageData(i,j,1,1).data;if(d[3])color=hex(d[0],d[1],d[2]);if(tool=="eraser")$("[data-t=pen]").click()};
+let wd=false;w.onpointerdown=e=>{wd=true;w.setPointerCapture(e.pointerId);pick(e)};
+w.onpointermove=e=>wd&&pick(e);w.onpointerup=()=>wd=false;
+$("#lt").oninput=drawWheel;drawWheel();
+$("#sws").innerHTML=["#000000","#ffffff","#e8453c","#f7b500","#ffe14d","#3bb143","#2e7df6","#7b4bd6","#8a5a2b","#9aa3b2"].map(k=>`<button class="sw" style="background:${k}" data-k="${k}"></button>`).join("");
+$$(".sw").forEach(b=>b.onclick=()=>{color=b.dataset.k;if(tool=="eraser")$("[data-t=pen]").click()});
+
+// show summary after last reveal's "next"
+$("#next").onclick=()=>{idx++;round()};
+const _fin=finish;finish=function(){_fin();if(idx>=Q.length-1){$("#end").textContent="ดูสรุปผลงาน"}};
+</script></body></html>
